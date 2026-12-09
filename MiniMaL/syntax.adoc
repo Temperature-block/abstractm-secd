@@ -1,0 +1,22 @@
+[source,txt]
+----
+Binding : [A-Za-z_]+
+
+Integer : [+-]?[0-9]+
+
+Lhs : Let | Body
+
+Let : "Let" Binding ":=" Body
+      | "Letrec" Binding ":=" Body
+
+Binop : ADD | SUB | LSL | LSR | ASR | AND | OR | XOR | LT | GT | LE | GE | EQ | NEQ
+
+Body : Binding
+      | Integer
+      | Binop
+      | Lam Binding "." Body
+      | Body Body+ (* Application *)
+      | If Body then Body else Body
+      | "(" Body ")"
+----
+

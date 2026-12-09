@@ -1,0 +1,6 @@
+Letrec addn := lam x . lam y . lam acc . 
+    If (NEQ y 0)
+    then (addn x (SUB y 1) (ADD x acc))
+    else acc
+;
+addn 3 3 0
